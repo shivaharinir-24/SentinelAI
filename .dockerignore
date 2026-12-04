@@ -1,0 +1,93 @@
+# ==========================================
+# SENTINELAI 2.0 - DOCKER IGNORE CONFIGURATION
+# ==========================================
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Git repository
+.git/
+.gitignore
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Application logs
+logs/
+*.log
+
+# SQLite database
+database/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ChromaDB vector storage
+vector_store/
+
+# Generated security reports
+*security_reports.json
+*security_report.json
+security_alerts.json
+structured_ai_analysis.json
+langchain_security_results.json
+structured_threat_analysis.json
+ai_analysis_report.json
+security_intelligence_report.json
+security_summary.json
+valid_security_records.json
+
+# Testing and coverage cache
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Legacy experimental scripts
+experiments/

@@ -1,0 +1,78 @@
+FROM python:3.14-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    SENTINELAI_API_HOST=0.0.0.0 \
+    SENTINELAI_API_PORT=5000
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+COPY requirements.txt .
+
+RUN python -m pip install --upgrade pip \
+    && python -m pip install -r requirements.txt
+
+# Create non-root user
+RUN groupadd --gid 10001 sentinelai \
+    && useradd --uid 10001 --gid 10001 --create-home sentinelai
+
+# Copy application configuration and entry points
+COPY --chown=sentinelai:sentinelai \
+    app.py \
+    app_config.py \
+    wsgi.py \
+    logger_config.py \
+    ./
+
+# Copy LangGraph agent modules
+COPY --chown=sentinelai:sentinelai \
+    agent_graph.py \
+    agent_state.py \
+    agent_nodes.py \
+    ./
+
+# Copy AI and security modules
+COPY --chown=sentinelai:sentinelai \
+    security_models.py \
+    security_validator.py \
+    ai_engine.py \
+    rag_engine.py \
+    report_generator.py \
+    pipeline.py \
+    build_vector_store.py \
+    ./
+
+# Copy database and analytics modules
+COPY --chown=sentinelai:sentinelai \
+    database.py \
+    database_operations.py \
+    history_routes.py \
+    historical_analytics.py \
+    ./
+
+# Copy cybersecurity knowledge base
+COPY --chown=sentinelai:sentinelai \
+    knowledge_base/ ./knowledge_base/
+
+# Create persistent storage directories
+RUN mkdir -p /app/logs /app/database /app/vector_store \
+    && chown -R sentinelai:sentinelai /app
+
+# Run as non-root user
+USER sentinelai
+
+EXPOSE 5000
+
+# Backend health check
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+    CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('SENTINELAI_API_PORT', '5000') + '/health', timeout=3)"
+
+# Start production WSGI server
+CMD ["sh", "-c", "exec gunicorn --bind ${SENTINELAI_API_HOST}:${SENTINELAI_API_PORT} --workers 1 --threads 2 --timeout 660 --access-logfile - --error-logfile - wsgi:application"]

@@ -1,0 +1,6 @@
+username,failed_attempts,threat_level
+admin,10,High
+john,2,Low
+alice,7,Medium
+david,-5,Low
+manager,15,High

@@ -1,0 +1,111 @@
+
+# ==================================================
+# BASE IMAGE
+# ==================================================
+
+FROM python:3.14-slim
+
+
+# ==================================================
+# ENVIRONMENT CONFIGURATION
+# ==================================================
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    SENTINELAI_API_URL=http://backend:5000
+
+
+# ==================================================
+# WORKING DIRECTORY
+# ==================================================
+
+WORKDIR /app
+
+
+# ==================================================
+# INSTALL FRONTEND DEPENDENCIES
+# ==================================================
+
+RUN python -m pip install --upgrade pip \
+    && python -m pip install \
+        streamlit==1.63.0 \
+        requests==2.34.2 \
+        pandas==3.0.5 \
+        plotly==7.1.0
+
+
+# ==================================================
+# CREATE NON-ROOT APPLICATION USER
+# ==================================================
+
+RUN groupadd --gid 10001 sentinelai \
+    && useradd --uid 10001 \
+        --gid 10001 \
+        --create-home sentinelai
+
+
+# ==================================================
+# COPY FRONTEND APPLICATION FILES
+# ==================================================
+
+COPY --chown=sentinelai:sentinelai \
+    dashboard.py \
+    app_config.py \
+    dashboard_styles.py \
+    security_analytics.py \
+    analytics_interface.py \
+    history_interface.py \
+    report_interface.py \
+    report_exporter.py \
+    ./
+
+
+# ==================================================
+# COPY STREAMLIT CONFIGURATION
+# ==================================================
+
+COPY --chown=sentinelai:sentinelai .streamlit/config.toml ./.streamlit/config.toml
+
+
+# ==================================================
+# SET DIRECTORY PERMISSIONS
+# ==================================================
+
+RUN chown -R sentinelai:sentinelai /app
+
+
+# ==================================================
+# SWITCH TO NON-ROOT USER
+# ==================================================
+
+USER sentinelai
+
+
+# ==================================================
+# EXPOSE FRONTEND PORT
+# ==================================================
+
+EXPOSE 8501
+
+
+# ==================================================
+# HEALTH CHECK
+# ==================================================
+
+HEALTHCHECK --interval=30s \
+    --timeout=5s \
+    --start-period=30s \
+    --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"
+
+
+# ==================================================
+# START STREAMLIT DASHBOARD
+# ==================================================
+
+CMD ["streamlit", "run", "dashboard.py", \
+     "--server.address=0.0.0.0", \
+     "--server.port=8501", \
+     "--server.headless=true", \
+     "--browser.gatherUsageStats=false"]

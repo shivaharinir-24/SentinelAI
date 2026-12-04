@@ -1,0 +1,29 @@
+TITLE: Account Security and Authentication Protection
+
+DESCRIPTION:
+Authentication security protects user accounts against
+unauthorized access and credential-related threats.
+
+SECURITY CONTROLS:
+- Multi-factor authentication.
+- Strong and unique passwords.
+- Authentication rate limiting.
+- Risk-based authentication.
+- Secure session management.
+- Continuous authentication monitoring.
+- Compromised password detection.
+
+RISK ASSESSMENT:
+Authentication risk should consider failed login attempts,
+source information, historical behavior, account privileges,
+and other available security evidence.
+
+ANALYSIS GUIDANCE:
+Do not classify an account as compromised without
+sufficient supporting evidence.
+
+REFERENCE:
+OWASP Authentication Cheat Sheet
+
+SOURCE:
+https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html

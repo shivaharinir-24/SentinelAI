@@ -1,0 +1,26 @@
+TITLE: Cybersecurity Incident Response
+
+DESCRIPTION:
+Incident response involves identifying, investigating,
+containing, and recovering from cybersecurity incidents.
+
+RECOMMENDED ACTIVITIES:
+- Identify suspicious security events.
+- Assess the available evidence.
+- Determine potential impact.
+- Preserve relevant security logs.
+- Contain confirmed threats.
+- Recover affected systems.
+- Document findings.
+- Improve preventive security controls.
+
+ANALYSIS GUIDANCE:
+Distinguish suspicious activity from confirmed incidents.
+Recommendations should be proportional to the available
+evidence and potential business impact.
+
+REFERENCE:
+NIST SP 800-61 Revision 3
+
+SOURCE:
+https://csrc.nist.gov/pubs/sp/800/61/r3/final

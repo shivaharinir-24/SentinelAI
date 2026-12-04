@@ -1,0 +1,27 @@
+TITLE: Brute Force Attack
+
+REFERENCE: MITRE ATT&CK T1110.001
+
+DESCRIPTION:
+A brute force attack involves repeated attempts to guess
+authentication credentials and gain unauthorized access.
+
+INDICATORS:
+- Repeated failed login attempts.
+- Unusual authentication frequency.
+- Multiple attempts against a single account.
+- Suspicious authentication activity.
+
+MITIGATION:
+- Enable multi-factor authentication.
+- Implement authentication rate limiting.
+- Monitor authentication logs.
+- Apply appropriate account lockout policies.
+- Enforce strong password policies.
+
+ANALYSIS GUIDANCE:
+Repeated failed login attempts may indicate brute force
+activity but do not independently confirm an attack.
+
+SOURCE:
+https://attack.mitre.org/techniques/T1110/001/
