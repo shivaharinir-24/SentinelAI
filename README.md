@@ -1,4 +1,59 @@
 
+## Application Screenshots
+
+### 1. Overview Dashboard
+
+Centralized dashboard displaying system capabilities,
+application status and security intelligence features.
+
+![Overview Dashboard](screenshots/01_overview.png)
+
+### 2. Single Event Analysis
+
+AI-powered security event analysis with contextual
+threat classification and mitigation recommendations.
+
+![Single Event Analysis](screenshots/02_single_analysis.png)
+
+### 3. Batch Security Analysis
+
+CSV-based security event processing with structured
+validation and individual processing outcomes.
+
+![Batch Analysis](screenshots/03_batch_analysis.png)
+
+### 4. Historical Risk Analytics
+
+Interactive security visualizations, risk distributions,
+escalation metrics and historical security trends.
+
+![Risk Analytics](screenshots/04_risk_analytics.png)
+
+### 5. Historical Security Reports
+
+Persistent security intelligence with report filtering,
+pagination and individual report retrieval.
+
+![Historical Reports](screenshots/05_historical_reports.png)
+
+### 6. Security Report Exports
+
+Downloadable JSON and CSV security reports for
+further investigation and analysis.
+
+![Security Reports](screenshots/06_report_exports.png)
+
+### 7. About SentinelAI
+
+System architecture, technology stack, capabilities
+and responsible AI considerations.
+
+![About SentinelAI](screenshots/07_about.png)
+
+---
+
+
+
 # SentinelAI 2.0
 
 ### Generative AI-Powered Cybersecurity Threat Intelligence System
