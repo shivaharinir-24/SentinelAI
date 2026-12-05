@@ -1,6 +1,8 @@
 
 ## Application Screenshots
 
+[![CI Pipeline](https://github.com/shivaharinir-24/SentinelAI/actions/workflows/ci.yml/badge.svg)](https://github.com/shivaharinir-24/SentinelAI/actions/workflows/ci.yml)
+
 ### 1. Overview Dashboard
 
 Centralized dashboard displaying system capabilities,
